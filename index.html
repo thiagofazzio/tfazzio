@@ -195,6 +195,13 @@ h3{font-size:1.6rem}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .feat li{display:flex;align-items:flex-start;gap:12px;font-size:1rem}
 .feat svg{flex:none;color:var(--green);margin-top:1px}
+[hidden]{display:none!important}
+/* ---------- Black Friday (aparece só entre 26/11 e 30/11/2026, ver script no fim) ---------- */
+.promo{background:var(--green);color:#fff;font-size:.88rem;font-weight:500;text-align:center;padding:10px 16px}
+.promo s{opacity:.6}
+.promo b{font-weight:600}
+.promo a{font-weight:600;border-bottom:1px solid rgba(255,255,255,.5);margin-left:10px;white-space:nowrap}
+@media (max-width:640px){.promo a{display:inline-block;margin:4px 0 0}}
 .price-row{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 .price-row s{color:var(--muted);font-size:1.1rem}
 .price-row strong{font-family:var(--serif);font-weight:600;font-size:2.6rem;line-height:1;color:var(--green)}
@@ -393,6 +400,10 @@ h3{font-size:1.6rem}
 </style>
 </head>
 <body class="no-js">
+<div class="promo" data-bf hidden>
+  Black Friday do Ponto de Impacto: diagnóstico completo de <s>R$ 489,70</s> por <b>R$ 99,90</b>, só até 30/11.
+  <a href="https://ponto.tfazzio.com.br/?utm_source=site&amp;utm_medium=faixa&amp;utm_campaign=black_friday" target="_blank" rel="noopener">Fazer o diagnóstico →</a>
+</div>
 
 <!-- Navbar -->
 <header class="nav" id="nav">
@@ -535,7 +546,7 @@ h3{font-size:1.6rem}
     </div>
 
     <div class="impact-copy">
-      <p class="tag-line rv">Diagnóstico online</p>
+      <p class="tag-line rv" data-sem-bf>Diagnóstico online</p><p class="tag-line rv" data-bf hidden>Black Friday · só até 30/11</p>
       <h2 class="rv">Ainda não está pronto para uma consultoria? <span class="b">Comece pelo diagnóstico.</span></h2>
       <p class="big-p rv">O Ponto de Impacto é o diagnóstico online da TFAZZIO: em menos de 10 minutos você entende melhor o seu negócio e descobre o limitador que mais pesa nele. O resultado inicial é gratuito.</p>
       <ul class="feat rv">
@@ -546,7 +557,7 @@ h3{font-size:1.6rem}
         <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Plano de ação de 90 dias</li>
         <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Relatório executivo em PDF</li>
       </ul>
-      <div class="price-row rv"><strong>R$ 489,70</strong></div>
+      <div class="price-row rv" data-sem-bf><strong>R$ 489,70</strong></div><div class="price-row rv" data-bf hidden><s>R$ 489,70</s><strong>R$ 99,90</strong><span>Black Friday</span></div>
       <p class="fine rv">Diagnóstico completo · pagamento único · garantia de 30 dias</p>
       <div class="rv">
         <a class="btn btn-bordo" href="https://ponto.tfazzio.com.br" target="_blank" rel="noopener">Fazer o diagnóstico grátis
@@ -755,7 +766,7 @@ h3{font-size:1.6rem}
         </div>
         <div class="qa rv">
           <button aria-expanded="false">Como funciona o pagamento?<span class="qa-ico"></span></button>
-          <div class="qa-panel"><p>O Ponto de Impacto é pagamento único de R$ 489,70, e o resultado inicial é gratuito. O Intensivo é pagamento único de R$ 5.860. O Programa Estratégico é R$ 14.970 em entrada mais duas parcelas, ou R$ 13.296,84 à vista.</p></div>
+          <div class="qa-panel"><p>O Ponto de Impacto é pagamento único de R$ 489,70<span data-bf hidden> (R$ 99,90 na Black Friday, até 30/11)</span>, e o resultado inicial é gratuito. O Intensivo é pagamento único de R$ 5.860. O Programa Estratégico é R$ 14.970 em entrada mais duas parcelas, ou R$ 13.296,84 à vista.</p></div>
         </div>
         <div class="qa rv">
           <button aria-expanded="false">Precisa ter CNPJ ou faturamento mínimo?<span class="qa-ico"></span></button>
@@ -946,6 +957,11 @@ h3{font-size:1.6rem}
   });
   addEventListener('resize', function(){ qas.forEach(setH); });
 })();
+</script>
+<script>
+(function(){var n=new Date();if(n<new Date('2026-11-26T00:00:00-03:00')||n>new Date('2026-11-30T23:59:59-03:00'))return;
+document.querySelectorAll('[data-bf]').forEach(function(e){e.hidden=false});
+document.querySelectorAll('[data-sem-bf]').forEach(function(e){e.hidden=true});})();
 </script>
 </body>
 </html>
